@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="Ecommerce.DataAccess/Ecommerce.DataAccess.csproj" Id="36b4e85a-8f5f-4ea2-9d26-5a73631e73bb" />
+  <Project Path="Ecommerce.Models/Ecommerce.Models.csproj" Id="d47f9fc3-bcb1-43d5-8496-91edbb37a5a3" />
+  <Project Path="Ecommerce.Utilities/Ecommerce.Utilities.csproj" Id="9aa6d1d4-14eb-4e7c-977a-cf435393e664" />
   <Project Path="EcommerceApp/EcommerceApp.csproj" />
 </Solution>
