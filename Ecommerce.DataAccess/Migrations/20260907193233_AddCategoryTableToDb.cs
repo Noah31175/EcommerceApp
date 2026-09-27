@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace EcommerceApp.Migrations
+namespace Ecommerce.DataAccess.Migrations
 {
     /// <inheritdoc />
     public partial class AddCategoryTableToDb : Migration

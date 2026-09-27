@@ -1,7 +1,7 @@
-﻿using EcommerceApp.Models;
+﻿using Ecommerce.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace EcommerceApp.Data
+namespace Ecommerce.DataAccess.Data
 {
     public class ApplicationDbContext : DbContext
     {

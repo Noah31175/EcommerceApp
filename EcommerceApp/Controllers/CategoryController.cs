@@ -1,5 +1,5 @@
-﻿using EcommerceApp.Data;
-using EcommerceApp.Models;
+﻿using Ecommerce.DataAccess.Data;
+using Ecommerce.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EcommerceApp.Controllers
