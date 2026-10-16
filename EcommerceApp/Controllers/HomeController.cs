@@ -1,8 +1,8 @@
-using Ecommerce.Models;
+using EnigmaBooks.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace EcommerceApp.Controllers
+namespace EnigmaBooks.Controllers
 {
     public class HomeController : Controller
     {

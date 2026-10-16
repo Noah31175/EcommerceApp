@@ -1,6 +1,6 @@
-using Ecommerce.DataAccess.Data;
-using Ecommerce.DataAccess.Repository;
-using Ecommerce.DataAccess.Repository.IRepository;
+using EnigmaBooks.DataAccess.Data;
+using EnigmaBooks.DataAccess.Repository;
+using EnigmaBooks.DataAccess.Repository.IRepository;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

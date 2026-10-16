@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Linq.Expressions;
-using Ecommerce.DataAccess.Data;
-using Ecommerce.DataAccess.Repository.IRepository;
+using EnigmaBooks.DataAccess.Data;
+using EnigmaBooks.DataAccess.Repository.IRepository;
 using Microsoft.EntityFrameworkCore;
 
-namespace Ecommerce.DataAccess.Repository
+namespace EnigmaBooks.DataAccess.Repository
 {
     public class Repository<T> : IRepository<T> where T : class
     {

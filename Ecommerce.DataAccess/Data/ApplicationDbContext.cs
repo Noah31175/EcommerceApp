@@ -1,7 +1,7 @@
-﻿using Ecommerce.Models;
+﻿using EnigmaBooks.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace Ecommerce.DataAccess.Data
+namespace EnigmaBooks.DataAccess.Data
 {
     public class ApplicationDbContext : DbContext
     {

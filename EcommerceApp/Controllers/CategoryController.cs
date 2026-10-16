@@ -1,9 +1,9 @@
-﻿using Ecommerce.DataAccess.Data;
-using Ecommerce.DataAccess.Repository.IRepository;
-using Ecommerce.Models;
+﻿using EnigmaBooks.DataAccess.Data;
+using EnigmaBooks.DataAccess.Repository.IRepository;
+using EnigmaBooks.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace EcommerceApp.Controllers
+namespace EnigmaBooks.Controllers
 {
     public class CategoryController : Controller
     {

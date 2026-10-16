@@ -5,7 +5,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Ecommerce.DataAccess.Repository.IRepository
+namespace EnigmaBooks.DataAccess.Repository.IRepository
 {
     public interface IRepository<T> where T : class
     {
