@@ -2,6 +2,8 @@
 using EnigmaBooks.DataAccess.Repository.IRepository;
 using EnigmaBooks.Models;
 using EnigmaBooks.Models.ViewModels;
+using EnigmaBooks.Utilities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Drawing;
@@ -9,6 +11,7 @@ using System.Drawing;
 namespace EnigmaBooks.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
     public class ProductController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
