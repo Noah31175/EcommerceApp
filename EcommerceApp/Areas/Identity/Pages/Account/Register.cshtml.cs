@@ -21,6 +21,8 @@ using EnigmaBooks.Models;
 using EnigmaBooks.Utilities;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using EnigmaBooks.DataAccess.Repository.IRepository;
+using EnigmaBooks.DataAccess.Repository;
 
 namespace EnigmaBooks.Areas.Identity.Pages.Account;
 
@@ -33,6 +35,7 @@ public class RegisterModel : PageModel
     private readonly IUserEmailStore<ApplicationUser> _emailStore;
     private readonly ILogger<RegisterModel> _logger;
     private readonly IEmailSender _emailSender;
+    private readonly IUnitOfWork _unitOfWork;
 
     public RegisterModel(
         UserManager<ApplicationUser> userManager,
@@ -40,7 +43,8 @@ public class RegisterModel : PageModel
         IUserStore<ApplicationUser> userStore,
         SignInManager<ApplicationUser> signInManager,
         ILogger<RegisterModel> logger,
-        IEmailSender emailSender)
+        IEmailSender emailSender,
+        IUnitOfWork unitOfWork)
     {
         _userManager = userManager;
         _roleManager = roleManager;
@@ -49,6 +53,7 @@ public class RegisterModel : PageModel
         _signInManager = signInManager;
         _logger = logger;
         _emailSender = emailSender;
+        _unitOfWork = unitOfWork;
     }
 
     /// <summary>
@@ -115,6 +120,10 @@ public class RegisterModel : PageModel
         public string? State { get; set; }
         public string? PostalCode { get; set; }
         public string? PhoneNumber { get; set; }
+        public int? CompanyId { get; set; }
+        [ValidateNever]
+        public IEnumerable<SelectListItem> CompanyList { get; set; }
+
     }
 
 
@@ -134,6 +143,11 @@ public class RegisterModel : PageModel
             {
                 Text = i,
                 Value = i
+            }),
+            CompanyList = _unitOfWork.Company.GetAll().Select(i => new SelectListItem
+            {
+                Text = i.Name,
+                Value = i.Id.ToString()
             })
         };
 
@@ -157,6 +171,12 @@ public class RegisterModel : PageModel
             user.State = Input.State;
             user.PostalCode = Input.PostalCode;
             user.PhoneNumber = Input.PhoneNumber;
+
+            if(Input.Role == SD.Role_Company)
+            {
+                user.CompanyId = Input.CompanyId;
+            }
+
             var result = await _userManager.CreateAsync(user, Input.Password);
 
             if (result.Succeeded)
