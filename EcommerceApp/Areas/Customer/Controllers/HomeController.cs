@@ -66,7 +66,28 @@ namespace EnigmaBooks.Areas.Customer.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        public IActionResult Privacy()
+        public IActionResult Contact()
+        {
+            return View();
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Contact(string name, string email, string subject, string message)
+        {
+            if (string.IsNullOrWhiteSpace(name) ||
+                string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(subject) ||
+                string.IsNullOrWhiteSpace(message))
+            {
+                return View();
+            }
+
+            TempData["Success"] = "Thank you for contacting us!";
+
+            return RedirectToAction(nameof(Contact));
+        }
+
+        public IActionResult About()
         {
             return View();
         }

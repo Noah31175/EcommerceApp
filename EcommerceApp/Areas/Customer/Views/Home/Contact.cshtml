@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-4">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="py-2 text-white">Contact Us</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <div class="row">
+            <div class="col-md-12">
+                <section>
+                    <form asp-controller="Home" asp-action="Contact" method="post">
+                        <h3 class="border-bottom pb-3 mb-4 text-secondary text-center">We'd love to hear from you!</h3>
+                        <p class="text-secondary text-center mb-4">Have a question, suggestion, or need help with an order?Send us a message and let us know how we can help.</p>
+                        <div class="form-floating mb-3">
+                            <input type="text" name="Name" class="form-control" placeholder="Your name" required />
+                            <label>Your Name</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="email" name="Email" class="form-control" placeholder="name@example.com" required />
+                            <label>Email Address</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="text" name="Subject" class="form-control" placeholder="Subject" required />
+                            <label>Subject</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <textarea name="Message" class="form-control" placeholder="Your message" style="height: 150px" required></textarea>
+                            <label>Message</label>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-100 btn btn-lg btn-primary">Send Message</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

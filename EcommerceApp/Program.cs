@@ -26,6 +26,11 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LogoutPath = $"/Identity/Account/Logout";
     options.AccessDeniedPath = $"/Identity/Account/AccessDenied";
 });
+builder.Services.AddAuthentication().AddMicrosoftAccount(option =>
+{
+    option.ClientId = "7e3efeb6-c873-43d4-95aa-7355165f7237";
+    option.ClientSecret = "REV8Q~s5F~Zbpp1P8~HNiPBB4A1iLi5DSgI5ncFi";
+});
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
